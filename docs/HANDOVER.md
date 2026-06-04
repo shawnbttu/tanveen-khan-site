@@ -1,5 +1,5 @@
 # Handover - tanveen-khan-site
-**Updated:** 2026-06-03
+**Updated:** 2026-06-04
 
 ## Current Status
 The site is running as a vanilla Vite single-page portfolio in:
@@ -22,6 +22,7 @@ Public URLs:
 - Added a load-position fix in `src/main.js` so a normal reload opens at the top of the page instead of restoring an old mid-page scroll position.
 - Added Vite host allowlists for `tanveenkhan.com` and `www.tanveenkhan.com`.
 - Added `npm run preview:public` for the Cloudflare Tunnel runtime.
+- Added no-login Windows startup automation through scheduled task `Tanveen Khan Site Startup`.
 
 ## Key Files
 - App shell: `C:\VScode\tanveen-khan-site\index.html`
@@ -33,6 +34,9 @@ Public URLs:
 - Animation styles: `C:\VScode\tanveen-khan-site\src\styles\animations.css`
 - Build plan / implementation note: `C:\VScode\tanveen-khan-site\docs\superpowers\plans\2026-03-25-portfolio-site.md`
 - Spec: `C:\VScode\tanveen-khan-site\docs\superpowers\specs\2026-03-25-portfolio-site-design.md`
+- Startup launcher: `C:\VScode\tanveen-khan-site\scripts\windows\start_tanveen_khan_site.ps1`
+- Startup task installer: `C:\VScode\tanveen-khan-site\scripts\windows\install_tanveen_khan_site_startup_task.ps1`
+- Elevated installer wrapper: `C:\VScode\tanveen-khan-site\scripts\windows\install_tanveen_khan_site_startup_task_elevated.ps1`
 
 ## QuantBreach Collage Assets
 These were captured from the local QuantBreach site in dark mode, then sanitized to avoid publishing performance numbers or sensitive trading details:
@@ -46,6 +50,7 @@ Source site path for future recaptures:
 `C:\VScode\quantbreach-site-refined`
 
 ## Recent Fixes
+- Added a Windows scheduled task that runs as `SYSTEM` at computer startup, rebuilds the site, and starts Vite preview on port `5174` without requiring user login.
 - Updated the Experience section heading to `Career Highlights`.
 - Fixed Vite blocked-host behavior for Cloudflare Tunnel by allowing `tanveenkhan.com` and `www.tanveenkhan.com`.
 - Removed stale Namecheap parking DNS from the public route flow and confirmed `www.tanveenkhan.com` serves the portfolio.
@@ -71,10 +76,28 @@ npm run preview:public
 Expected local URL:
 `http://127.0.0.1:5174`
 
+## Startup Task
+
+Task name:
+`Tanveen Khan Site Startup`
+
+Installer:
+
+```powershell
+& 'C:\VScode\tanveen-khan-site\scripts\windows\install_tanveen_khan_site_startup_task.ps1'
+```
+
+Logs:
+
+```text
+C:\VScode\.codex-contex\tanveen-khan-site-server.log
+C:\VScode\.codex-contex\tanveen-khan-site-runtime.log
+C:\VScode\.codex-contex\tanveen-khan-site-runtime.err.log
+C:\VScode\.codex-contex\tanveen-khan-site-startup-task-install.log
+```
+
 ## Recommended Next Steps
-- Add a Windows startup task for `npm run preview:public` if the portfolio should remain online after reboot without manual startup.
 - Add `.env.local` with `VITE_FORMSPREE_ID=...` if live contact submissions are needed.
-- Complete GitHub repository publishing after GitHub CLI is installed/authenticated or after the remote repository is created manually.
 
 ## Notes
 - Use `C:\VScode\tanveen-khan-site` as the canonical project path.

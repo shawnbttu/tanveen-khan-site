@@ -2,6 +2,12 @@
 
 All notable changes to this project should be recorded here.
 
+## 2026-06-04
+
+- Added versioned Windows startup scripts for the portfolio preview runtime.
+- Registered no-login startup automation through scheduled task `Tanveen Khan Site Startup`.
+- Documented startup task operations, logs, and recovery commands.
+
 ## 2026-06-03
 
 - Refreshed the portfolio into a hiring-manager-focused Principal Product Manager site using the updated 2026 resume as source content.

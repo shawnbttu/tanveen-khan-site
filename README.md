@@ -8,6 +8,7 @@ Single-page portfolio site for Tanveen Khan, focused on Principal Product Manage
 - Public URL: `https://www.tanveenkhan.com`
 - Tunnel target: `http://127.0.0.1:5174`
 - Runtime: Vite preview behind Cloudflare Tunnel `tanveen-khan-site`
+- Startup automation: Windows scheduled task `Tanveen Khan Site Startup`
 
 ## Current Site
 
@@ -34,6 +35,17 @@ npm run preview:public
 ```
 
 Use `npm run preview:public` for the Cloudflare Tunnel-backed runtime.
+
+## Windows Startup
+
+The no-login startup task is managed by:
+
+```powershell
+C:\VScode\tanveen-khan-site\scripts\windows\install_tanveen_khan_site_startup_task.ps1
+C:\VScode\tanveen-khan-site\scripts\windows\start_tanveen_khan_site.ps1
+```
+
+The task runs as `SYSTEM` at computer startup, builds the Vite bundle, then starts preview on port `5174`.
 
 ## Documentation
 
